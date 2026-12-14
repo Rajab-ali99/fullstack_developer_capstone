@@ -1,11 +1,21 @@
 from django.contrib import admin
 from .models import CarMake, CarModel
+
+admin.site.site_header = "Best Cars Administration"
+admin.site.site_title = "Best Cars Admin"
+admin.site.index_title = "Dealership management"
+
 class CarModelInline(admin.TabularInline):
     model = CarModel
+    extra = 1
+
 @admin.register(CarMake)
 class CarMakeAdmin(admin.ModelAdmin):
-    list_display = ("id", "name")
+    list_display = ("name", "description")
+    search_fields = ("name",)
     inlines = [CarModelInline]
+
 @admin.register(CarModel)
 class CarModelAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "make", "year")
+    list_display = ("name", "make", "year")
+    list_filter = ("make", "year")

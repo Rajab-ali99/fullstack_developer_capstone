@@ -1,6 +1,7 @@
-name: Capstone CI
+name: Best Cars Capstone CI
 on:
   push:
+    branches: [main, master]
   pull_request:
 jobs:
   django-check:
@@ -10,14 +11,37 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install -r server/requirements.txt
-      - run: cd server && python manage.py check
-  node-check:
+      - name: Install Django dependencies
+        run: pip install -r server/requirements.txt
+      - name: Check Django configuration
+        working-directory: server
+        run: python manage.py check
+      - name: Run Django tests
+        working-directory: server
+        run: python manage.py test
+  dealer-api-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: cd server/database && npm install
-      - run: cd server/database && npm test
+      - name: Install Node dependencies
+        working-directory: server/database
+        run: npm install
+      - name: Test dealer API
+        working-directory: server/database
+        run: npm test
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install frontend dependencies
+        working-directory: server/frontend
+        run: npm install
+      - name: Build React frontend
+        working-directory: server/frontend
+        run: npm run build

@@ -2,8 +2,6 @@ services:
   mongo:
     image: mongo:7
     restart: unless-stopped
-    ports:
-      - "27017:27017"
     volumes:
       - mongo_data:/data/db
   dealer-api:
@@ -21,5 +19,19 @@ services:
       PORT: 5002
     ports:
       - "5002:5002"
+  django:
+    build: ./server
+    environment:
+      PORT: 8000
+      DEBUG: "False"
+      ALLOWED_HOSTS: "*"
+      DEALER_SERVICE_URL: http://dealer-api:5001
+      SENTIMENT_SERVICE_URL: http://sentiment:5002
+      DJANGO_SECRET_KEY: change-this-before-deployment
+    ports:
+      - "8000:8000"
+    depends_on:
+      - dealer-api
+      - sentiment
 volumes:
   mongo_data:

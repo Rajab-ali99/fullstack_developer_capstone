@@ -1,0 +1,3 @@
+{% extends "djangoapp/base.html" %}
+{% block title %}Post a Review | Best Cars{% endblock %}
+{% block content %}<section class="form-card"><p class="eyebrow">SHARE YOUR EXPERIENCE</p><h1>Review {{ dealer.full_name }}</h1><form method="post">{% csrf_token %}<label>Your review<textarea name="review" rows="6" required placeholder="Tell other drivers about your experience..."></textarea></label><button class="button">Submit review</button></form></section>{% endblock %}
