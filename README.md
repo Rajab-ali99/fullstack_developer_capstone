@@ -1,3 +1,10 @@
+## Project Details
+
+- **Repository Name:** Final Project
+- **Project Name:** Best Cars – Full Stack Dealership Application
+- **Course:** Full Stack Application Development Capstone Project
+- **Organization:** IBM
+
 # Best Cars — Full Stack Application Development Capstone
 
 Educational starter implementation for the IBM Full Stack Application Development Capstone.
