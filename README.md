@@ -1,8 +1,8 @@
 ## Project Details
 
-- **Repository Name:** Final-Project
+- **Repository Name:** fullstack_developer_capstone
 
-- **Project Name:** Best Cars – Full Stack Dealership Application
+- **Project Name:** fullstack_developer_capstone
 - **Course:** Full Stack Application Development Capstone Project
 - **Organization:** IBM
 
