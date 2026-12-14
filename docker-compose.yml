@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+  dealer-api:
+    build: ./server/database
+    environment:
+      PORT: 5001
+      MONGODB_URI: mongodb://mongo:27017/bestcars
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongo
+  sentiment:
+    build: ./server/djangoapp/microservices/sentiment
+    environment:
+      PORT: 5002
+    ports:
+      - "5002:5002"
+volumes:
+  mongo_data:

@@ -1,0 +1,2 @@
+{% extends "djangoapp/base.html" %}{% block content %}<section class="form-card"><h1>Create your account</h1><form method="post">{% csrf_token %}
+<label>Username<input name="username" required></label><label>First Name<input name="first_name" required></label><label>Last Name<input name="last_name" required></label><label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" required></label><button class="button">Register</button></form></section>{% endblock %}

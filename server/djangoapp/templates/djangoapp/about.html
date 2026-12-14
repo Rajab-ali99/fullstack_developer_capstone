@@ -1,0 +1,4 @@
+{% load static %}
+{% extends "djangoapp/base.html" %}{% block title %}About Us | Best Cars{% endblock %}
+{% block content %}<section class="page-head"><p class="eyebrow">OUR STORY</p><h1>About Best Cars</h1><p>Helping drivers make confident decisions, one dealership experience at a time.</p></section>
+<section class="content"><img class="wide" src="{% static 'djangoapp/images/showroom.svg' %}" alt="Modern car showroom"><h2>Built around drivers</h2><p>Best Cars connects customers with dealership branches across the United States. We believe honest feedback creates better service, stronger communities, and more confident car-buying decisions.</p><h2>Our mission</h2><p>Make dealership experiences more transparent by bringing location details and customer reviews together in one easy-to-use place.</p></section>{% endblock %}
